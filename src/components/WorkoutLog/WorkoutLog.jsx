@@ -16,7 +16,7 @@ export default function WorkoutLog({ logs, onAddManualLog }) {
 
     const newLog = {
       date: new Date().toISOString(),
-      day: new Date().toLocaleDateString("en-US", { weekday: "Long" }),
+      day: new Date().toLocaleDateString("en-US", { weekday: "long" }),
       exercises: [
         {
           name: exerciseName,

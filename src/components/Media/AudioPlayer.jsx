@@ -2,21 +2,26 @@ import React, { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Button from "../UI/Button";
 
-export default function AudioPlayer({
-  audioUrl,
-  trackTitle = "Workout Focus Track",
-}) {
+// Fallback audio track if none is provided
+const DEFAULT_AUDIO_SRC =
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+
+export default function AudioPlayer({ title = "Workout Track", src }) {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Use provided src or fallback to sample track
+  const audioSrc = src && src.trim() !== "" ? src : DEFAULT_AUDIO_SRC;
+
   const togglePlay = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play();
+      setIsPlaying(true);
     }
   };
 
@@ -30,16 +35,21 @@ export default function AudioPlayer({
         margin: "1rem 0",
       }}
     >
-      <p style={{ fontWeight: "bold", margin: "0 0 0.5rem 0" }}>{trackTitle}</p>
+      <p style={{ fontWeight: "bold", margin: "0 0 0.5rem" }}>{title}</p>
+
       <audio
         ref={audioRef}
+        controls
+        style={{ width: "100%", marginBottom: "0.5rem" }}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
       >
-        <source src={audioUrl} type="audio/mpeg" />
+        <source src={audioSrc} type="audio/mpeg" />
         Your browser does not support HTML5 audio playback.
       </audio>
-      <Button variant="secondary" onClick={togglePlay}>
+
+      <Button type="button" variant="secondary" onClick={togglePlay}>
         {isPlaying ? "Pause Track" : "Play Track"}
       </Button>
     </div>
@@ -47,6 +57,6 @@ export default function AudioPlayer({
 }
 
 AudioPlayer.propTypes = {
-  audioUrl: PropTypes.string.isRequired,
-  trackTitle: PropTypes.string,
+  title: PropTypes.string,
+  src: PropTypes.string,
 };

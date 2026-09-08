@@ -2,8 +2,10 @@ import React from "react";
 import PropTypes from "prop-types";
 
 export default function ExerciseFilter({
+  search = "",
   category,
   muscle,
+  onSearchChange,
   onCategoryChange,
   onMuscleChange,
 }) {
@@ -22,9 +24,36 @@ export default function ExerciseFilter({
         display: "flex",
         gap: "1rem",
         flexWrap: "wrap",
+        alignItems: "center",
         margin: "1rem 0",
       }}
     >
+      {/* Search Input */}
+      <div style={{ flex: "1 1 200px" }}>
+        <label
+          htmlFor="search-input"
+          style={{ fontWeight: "bold", marginRight: "0.5rem" }}
+        >
+          Search:
+        </label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search by exercise name..."
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+          style={{
+            padding: "0.5rem",
+            borderRadius: "6px",
+            border: "1px solid #cbd5e1",
+            width: "100%",
+            maxWidth: "300px",
+            boxSizing: "border-box",
+          }}
+        />
+      </div>
+
+      {/* Category Select */}
       <div>
         <label
           htmlFor="category-select"
@@ -50,6 +79,7 @@ export default function ExerciseFilter({
         </select>
       </div>
 
+      {/* Muscle Select */}
       <div>
         <label
           htmlFor="muscle-select"
@@ -79,8 +109,10 @@ export default function ExerciseFilter({
 }
 
 ExerciseFilter.propTypes = {
+  search: PropTypes.string,
   category: PropTypes.string.isRequired,
   muscle: PropTypes.string.isRequired,
+  onSearchChange: PropTypes.func.isRequired,
   onCategoryChange: PropTypes.func.isRequired,
   onMuscleChange: PropTypes.func.isRequired,
 };
