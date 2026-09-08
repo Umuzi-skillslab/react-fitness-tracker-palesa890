@@ -1,16 +1,45 @@
-# React + Vite
+# Fitness Tracker App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive web application built with React that helps users discover exercises, customize weekly workout routines, track completed sessions, and monitor physical progress over time.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Overview
 
-## React Compiler
+The Fitness Tracker App is designed to provide a seamless workout planning and tracking experience. Users can search and filter through a comprehensive library of exercises, watch instructional media, curate a personalized weekly workout schedule, log completed sets and reps, and visualize their overall fitness consistency over time.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features List
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **Exercise Library & Discovery:** Search, filter by body part/muscle group, and view detailed exercise instructions.
+* **Instructional Media:** Embedded audio tracks and video demonstrations for exercise technique guidance.
+* **Interactive Workout Planner:** Assign exercises to specific days of the week.
+* **Workout Logging:** Log completed workouts, track reps/sets/duration, and save workout history.
+* **Progress Tracking:** Visual reporting on workout frequency and active logging streaks.
+* **Fully Responsive Design:** Optimized layouts for mobile, tablet, and desktop viewports.
+
+---
+
+## Technologies Used
+
+* **React (v18+)** — UI component structure and application state
+* **React Router (v6+)** — Client-side navigation and routing
+* **PropTypes** — Runtime type checking for component props
+* **Jest** — Testing framework and assertion library
+* **React Testing Library** — Component-level testing and user interaction DOM simulation
+
+---
+
+## How to View (Installation Instructions)
+
+### Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed on your system.
+
+### Running Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/palesa890/react-fitness-tracker.git](https://github.com/palesa890/react-fitness-tracker.git)
+   cd react-fitness-tracker
+

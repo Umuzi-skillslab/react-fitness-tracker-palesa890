@@ -2,11 +2,20 @@ import React from "react";
 import PropTypes from "prop-types";
 import Card from "../UI/Card";
 
-export default function LogEntry({ log }) {
-  const { date, day, exercises } = log;
+export default function LogEntry({ log = {} }) {
+  // Destructure with default fallback values to prevent crashes when log or its properties are missing
+  const { date = "", day = "", exercises = [] } = log || {};
+
+  // Safely format date or fallback if invalid/empty
+  const formattedDate =
+    date && !isNaN(new Date(date).getTime())
+      ? new Date(date).toLocaleDateString()
+      : "No Date";
+
+  const cardTitle = day ? `${day} - ${formattedDate}` : formattedDate;
 
   return (
-    <Card title={`${day} - ${new Date(date).toLocaleDateString()}`}>
+    <Card title={cardTitle}>
       <table
         style={{
           width: "100%",
@@ -42,8 +51,8 @@ export default function LogEntry({ log }) {
 
 LogEntry.propTypes = {
   log: PropTypes.shape({
-    date: PropTypes.string.isRequired,
-    day: PropTypes.string.isRequired,
-    exercises: PropTypes.array.isRequired,
-  }).isRequired,
+    date: PropTypes.string,
+    day: PropTypes.string,
+    exercises: PropTypes.array,
+  }),
 };

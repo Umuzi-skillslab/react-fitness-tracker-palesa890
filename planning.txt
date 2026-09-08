@@ -1,0 +1,106 @@
+================================================================================
+                    FITTRACK PRO - ARCHITECTURE PLANNING DOCUMENT
+================================================================================
+
+1. COMPONENT HIERARCHY DIAGRAM
+--------------------------------------------------------------------------------
+App (Root Component)
+ ├── Header (Common / Navbar)
+ ├── Main Content Area (React Router Viewport)
+ │    ├── Home (Page)
+ │    │    ├── AudioPlayer (Media)
+ │    │    └── Card (UI Wrapper)
+ │    ├── ExercisesPage (Page)
+ │    │    ├── SearchBar (UI Input)
+ │    │    ├── ExerciseFilter (Filter Controls)
+ │    │    ├── ExerciseList (List Container)
+ │    │    │    └── ExerciseCard (Item Card)
+ │    │    └── ExerciseDetail (Expanded View)
+ │    │         ├── VideoPlayer (Media)
+ │    │         └── AudioPlayer (Media)
+ │    ├── WorkoutPlannerPage (Page)
+ │    │    └── WorkoutPlanner (Container)
+ │    │         └── DayCard (7x Grid Items)
+ │    ├── HistoryPage (Page)
+ │    │    └── WorkoutLog (Log Viewer)
+ │    │         └── LogEntry (Item Row)
+ │    ├── ProgressPage (Page)
+ │    │    └── ProgressChart (Analytics Summary)
+ │    └── NotFound (404 Page)
+ └── Footer (Common)
+
+
+2. DATA FLOW DIAGRAM
+--------------------------------------------------------------------------------
+[LocalStorage] <---> [App State (Planner & Workout Logs)]
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+[ExercisesPage]    [WorkoutPlannerPage]  [HistoryPage & ProgressPage]
+  │                  │                     │
+  └─(add to plan)──> ┴─(log finished day)─>└─(renders volume & logs)
+
+
+3. LIST OF ALL COMPONENTS & TESTS
+--------------------------------------------------------------------------------
+- Common Components: Header, Footer, Loading
+- Navigation Components: Navbar
+- UI Components: Button, Card, SearchBar, Modal, Badge
+- Exercise Components: ExerciseList, ExerciseCard, ExerciseDetail, ExerciseFilter
+- WorkoutPlanner Components: WorkoutPlanner, DayCard
+- WorkoutLog Components: WorkoutLog, LogEntry, ProgressChart
+- Media Components: VideoPlayer, AudioPlayer
+- Pages: Home, ExercisesPage, WorkoutPlannerPage, HistoryPage, ProgressPage, NotFound
+- Test Suites:
+    • src/__tests__/App.test.js
+    • src/__tests__/ExerciseCard.test.js
+    • src/__tests__/SearchBar.test.js
+    • src/__tests__/ExerciseList.test.js
+    • src/__tests__/integration/Navigation.test.js
+    • src/__tests__/integration/WorkoutFlow.test.js
+    • src/utils/helpers.test.js
+    • src/pages/Home.test.js
+
+
+4. PROPS FLOW BETWEEN COMPONENTS
+--------------------------------------------------------------------------------
+- App -> Home:
+    • workoutCount (number)
+- App -> ExercisesPage:
+    • onAddToPlan (function: (day, exercise) => void)
+- ExercisesPage -> ExerciseList:
+    • exercises (array), onSelectExercise (function), onAddToPlan (function)
+- ExercisesPage -> ExerciseDetail:
+    • exercise (object), onBack (function), onAddToPlan (function)
+- App -> WorkoutPlannerPage:
+    • plannerData (object), onLogWorkout (function), onRemoveExercise (function)
+- WorkoutPlanner -> DayCard:
+    • day (string), exercises (array), onRemove (function), onLogDay (function)
+- App -> HistoryPage & ProgressPage:
+    • logs (array of completed workout entries)
+
+
+5. STATE MANAGEMENT & CONDITIONAL RENDERING STRATEGY
+--------------------------------------------------------------------------------
+- Global App State (App.jsx):
+    • plannerData: 7-day schedule map stored in LocalStorage.
+    • workoutLogs: Array of completed workout entries stored in LocalStorage.
+- Local Page/Component State:
+    • ExercisesPage: searchTerm, selectedCategory, selectedMuscle, activeExerciseId.
+    • Media Players: isPlaying, currentTime, volume controls.
+- Conditional Rendering Patterns:
+    • Ternary Operators: Loading vs List, Empty History vs History List, Completed vs Pending.
+    • Logical && Operators: Error notifications, Modal triggers, Exercise detail expanded view.
+
+
+6. TESTING STRATEGY (VITEST & REACT TESTING LIBRARY)
+--------------------------------------------------------------------------------
+- Unit & Component Tests:
+    • Verify UI elements render expected props (Button, Card, Badge).
+    • Test SearchBar user typing and clear button triggers.
+    • Test ExerciseList conditional rendering (loading, error, empty states).
+- Integration & Routing Tests:
+    • Navigation.test.js: Verifies router switching and 404 page rendering.
+    • WorkoutFlow.test.js: End-to-end user path (Select exercise -> Add to planner -> 
+      Log workout -> Verify history & home counter update).
+================================================================================
