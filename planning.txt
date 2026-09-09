@@ -4,62 +4,66 @@
 
 1. COMPONENT HIERARCHY DIAGRAM
 --------------------------------------------------------------------------------
-App (Root Component)
- ├── Header (Common / Navbar)
+App (Root Component - App.jsx)
+ ├── Navbar (Navigation)
  ├── Main Content Area (React Router Viewport)
  │    ├── Home (Page)
- │    │    ├── AudioPlayer (Media)
- │    │    └── Card (UI Wrapper)
+ │    │    ├── Header (Common)
+ │    │    └── AudioPlayer (Media)
  │    ├── ExercisesPage (Page)
- │    │    ├── SearchBar (UI Input)
+ │    │    ├── SearchBar (UI)
  │    │    ├── ExerciseFilter (Filter Controls)
  │    │    ├── ExerciseList (List Container)
- │    │    │    └── ExerciseCard (Item Card)
+ │    │    │    └── ExerciseCard (Item Card with Badge & Button)
  │    │    └── ExerciseDetail (Expanded View)
  │    │         ├── VideoPlayer (Media)
  │    │         └── AudioPlayer (Media)
  │    ├── WorkoutPlannerPage (Page)
  │    │    └── WorkoutPlanner (Container)
- │    │         └── DayCard (7x Grid Items)
+ │    │         └── DayCard (7x Grid Items with Button & Badge)
  │    ├── HistoryPage (Page)
- │    │    └── WorkoutLog (Log Viewer)
- │    │         └── LogEntry (Item Row)
+ │    │    └── WorkoutLog (Log Viewer & Manual Form)
+ │    │         └── LogEntry (Item Row Table inside Card)
  │    ├── ProgressPage (Page)
- │    │    └── ProgressChart (Analytics Summary)
- │    └── NotFound (404 Page)
+ │    │    └── ProgressChart (Analytics Bar Summary)
+ │    └── NotFound (404 Page View)
  └── Footer (Common)
 
 
 2. DATA FLOW DIAGRAM
 --------------------------------------------------------------------------------
-[LocalStorage] <---> [App State (Planner & Workout Logs)]
-                           │
-        ┌──────────────────┼──────────────────┐
-        ▼                  ▼                  ▼
-[ExercisesPage]    [WorkoutPlannerPage]  [HistoryPage & ProgressPage]
-  │                  │                     │
-  └─(add to plan)──> ┴─(log finished day)─>└─(renders volume & logs)
+[LocalStorage / Data] <---> [App State (Planner & Workout Logs)]
+                            │
+        ┌───────────────────┼───────────────────┐
+        ▼                   ▼                   ▼
+ [ExercisesPage]    [WorkoutPlannerPage]  [HistoryPage & ProgressPage]
+   │                   │                   │
+   └─(add to plan)────>┴─(log finished day)─>└─(renders volume & logs)
 
 
-3. LIST OF ALL COMPONENTS & TESTS
+3. LIST OF ALL COMPONENTS & TEST SUITES
 --------------------------------------------------------------------------------
-- Common Components: Header, Footer, Loading
+- Common Components: Header, Footer
 - Navigation Components: Navbar
-- UI Components: Button, Card, SearchBar, Modal, Badge
-- Exercise Components: ExerciseList, ExerciseCard, ExerciseDetail, ExerciseFilter
-- WorkoutPlanner Components: WorkoutPlanner, DayCard
-- WorkoutLog Components: WorkoutLog, LogEntry, ProgressChart
-- Media Components: VideoPlayer, AudioPlayer
-- Pages: Home, ExercisesPage, WorkoutPlannerPage, HistoryPage, ProgressPage, NotFound
-- Test Suites:
-    • src/__tests__/App.test.js
-    • src/__tests__/ExerciseCard.test.js
-    • src/__tests__/SearchBar.test.js
-    • src/__tests__/ExerciseList.test.js
-    • src/__tests__/integration/Navigation.test.js
-    • src/__tests__/integration/WorkoutFlow.test.js
+- UI Components: Badge, Button, Card, Loading, Modal, SearchBar
+- Exercise Components: ExerciseCard, ExerciseDetail, ExerciseFilter, ExerciseList
+- WorkoutPlanner Components: DayCard, WorkoutPlanner
+- WorkoutLog Components: LogEntry, ProgressChart, WorkoutLog
+- Media Components: AudioPlayer, VideoPlayer
+- Data & Helpers: exercisesData, helpers
+- Pages: Home, ExercisesPage, HistoryPage, NotFound, ProgressPage, WorkoutPlannerPage
+
+- Active Vitest Test Suites (10 Test Files | 87 Total Passing Tests):
+    • src/App.test.jsx
+    • src/components/Exercise/ExerciseComponents.test.jsx
+    • src/components/Media/MediaComponents.test.jsx
+    • src/components/UI/UIComponents.test.jsx
+    • src/components/WorkoutLog/WorkoutLogComponents.test.jsx
+    • src/components/WorkoutPlanner/WorkoutPlannerComponents.test.jsx
+    • src/components/common/CommonComponents.test.jsx
+    • src/pages/Pages.test.jsx
+    • src/pages/Home.test.jsx
     • src/utils/helpers.test.js
-    • src/pages/Home.test.js
 
 
 4. PROPS FLOW BETWEEN COMPONENTS
@@ -67,8 +71,8 @@ App (Root Component)
 - App -> Home:
     • workoutCount (number)
 - App -> ExercisesPage:
-    • onAddToPlan (function: (day, exercise) => void)
-- ExercisesPage -> ExerciseList:
+    • exercises (array), onAddToPlan (function: (day, exercise) => void)
+- ExercisesPage -> ExerciseList / ExerciseCard:
     • exercises (array), onSelectExercise (function), onAddToPlan (function)
 - ExercisesPage -> ExerciseDetail:
     • exercise (object), onBack (function), onAddToPlan (function)
@@ -77,30 +81,31 @@ App (Root Component)
 - WorkoutPlanner -> DayCard:
     • day (string), exercises (array), onRemove (function), onLogDay (function)
 - App -> HistoryPage & ProgressPage:
-    • logs (array of completed workout entries)
+    • logs (array of completed workout entries), onAddManualLog (function)
 
 
 5. STATE MANAGEMENT & CONDITIONAL RENDERING STRATEGY
 --------------------------------------------------------------------------------
 - Global App State (App.jsx):
-    • plannerData: 7-day schedule map stored in LocalStorage.
-    • workoutLogs: Array of completed workout entries stored in LocalStorage.
+    • plannerData: 7-day schedule map initialized or restored from state.
+    • workoutLogs: Array of completed workout logs.
 - Local Page/Component State:
-    • ExercisesPage: searchTerm, selectedCategory, selectedMuscle, activeExerciseId.
-    • Media Players: isPlaying, currentTime, volume controls.
+    • ExercisesPage: search, category, muscle, selectedExerciseId.
+    • WorkoutLog: showForm, exerciseName, sets, reps, weight.
+    • Media Players: isPlaying, isMuted, playback status.
 - Conditional Rendering Patterns:
-    • Ternary Operators: Loading vs List, Empty History vs History List, Completed vs Pending.
-    • Logical && Operators: Error notifications, Modal triggers, Exercise detail expanded view.
+    • Ternary Operators: Loading vs Content, Empty State vs Data List, Selected vs Default View.
+    • Logical && Operators: Modal open states, quick log form toggle (`showForm && <form>`),
+      audio/video player rendering when media URLs exist.
 
 
 6. TESTING STRATEGY (VITEST & REACT TESTING LIBRARY)
 --------------------------------------------------------------------------------
-- Unit & Component Tests:
-    • Verify UI elements render expected props (Button, Card, Badge).
-    • Test SearchBar user typing and clear button triggers.
-    • Test ExerciseList conditional rendering (loading, error, empty states).
-- Integration & Routing Tests:
-    • Navigation.test.js: Verifies router switching and 404 page rendering.
-    • WorkoutFlow.test.js: End-to-end user path (Select exercise -> Add to planner -> 
-      Log workout -> Verify history & home counter update).
+- Unit & Component Testing:
+    • Verify UI elements render proper props (Badge, Button, Card, SearchBar).
+    • Test Exercise filter logic, text search input, and dropdown filters.
+    • Test LogEntry table calculations and ProgressChart volume heights.
+- Page & Integration Testing:
+    • Router rendering for page switching (`/`, `/exercises`, `/planner`, `/history`, `/progress`).
+    • Full workflow verification: Exercise selection -> Planner scheduling -> Manual/Day logging -> Progress chart rendering.
 ================================================================================

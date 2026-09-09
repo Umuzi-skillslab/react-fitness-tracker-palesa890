@@ -1,70 +1,58 @@
-# Fitness Tracker App
+# FitTrack Pro — Fitness Tracker App
 
-A modern, responsive web application built with React that helps users discover exercises, customize weekly workout routines, track completed sessions, and monitor physical progress over time.
+A modern, responsive React web application that helps users discover exercises, customize weekly workout routines, log completed sessions, and monitor physical progress over time.
 
 ---
 
 ## Project Overview
 
-The Fitness Tracker App is designed to provide a seamless workout planning and tracking experience. Users can search and filter through a comprehensive library of exercises, watch instructional media, curate a personalized weekly workout schedule, log completed sets and reps, and visualize their overall fitness consistency over time.
+**FitTrack Pro** provides an intuitive workout management platform. Users can search and filter an exercise library, watch instructional media, curate weekly workout schedules, track set/rep history, and analyze fitness consistency using visual volume charts.
 
 ---
 
 ## Features List
 
-* **Exercise Library & Discovery:** Search, filter by body part/muscle group, and view detailed exercise instructions.
-* **Instructional Media:** Embedded audio tracks and video demonstrations for exercise technique guidance.
-* **Interactive Workout Planner:** Assign exercises to specific days of the week.
-* **Workout Logging:** Log completed workouts, track reps/sets/duration, and save workout history.
-* **Progress Tracking:** Visual reporting on workout frequency and active logging streaks.
-* **Fully Responsive Design:** Optimized layouts for mobile, tablet, and desktop viewports.
+* **Exercise Library & Discovery:** Search and filter exercises by target muscle group and category.
+* **Instructional Media:** Embedded video demos and audio tracks for guided movement.
+* **Weekly Workout Planner:** Schedule exercises across Monday through Sunday.
+* **Workout Logging:** Record completed sets, reps, and weights with instant history updates.
+* **Progress Analytics:** Visual volume history charts and summary statistics.
+* **Responsive Design:** Native mobile, tablet, and desktop viewports.
 
 ---
 
 ## Technologies Used
 
-* **React (v18+)** — UI component structure and application state
-* **React Router (v6+)** — Client-side navigation and routing
-* **PropTypes** — Runtime type checking for component props
-* **Jest** — Testing framework and assertion library
-* **React Testing Library** — Component-level testing and user interaction DOM simulation
+* **React (v18+)** — Component-driven UI development
+* **React Router (v6+)** — Client-side SPA routing and navigation
+* **PropTypes** — Runtime prop type validation
+* **Jest & Vitest** — Unit and integration test runner execution
+* **React Testing Library** — DOM interaction testing and component assertions
 
 ---
 
-## How to View (Installation Instructions)
+## Installation & Setup Instructions
 
 ### Prerequisites
-Ensure you have [Node.js](https://nodejs.org/) installed on your system.
+* [Node.js](https://nodejs.org/) (v16+ recommended) and `npm`
 
-### Running Locally
+### Setup Commands
+```bash
+# Clone repository
+git clone [https://github.com/palesa890/react-fitness-tracker.git](https://github.com/palesa890/react-fitness-tracker.git)
+cd react-fitness-tracker
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/palesa890/react-fitness-tracker.git](https://github.com/palesa890/react-fitness-tracker.git)
-   cd react-fitness-tracker
----
- **1. Install dependencies:**
-
-````Bash
+# Install dependencies
 npm install
-````
-**2. Start the development server:**
 
-````Bash
+# Start local development server (http://localhost:3000)
 npm start
 
-Open http://localhost:3000 to view the application in your browser.
-````
-**3. Run unit & component tests:**
-
-````Bash
+# Run unit & integration tests
 npm test
-````
-**4. Generate test coverage report:**
 
-````Bash
+# Generate test coverage report
 npm test -- --coverage
-````
 ---
 ## Project structure
 
@@ -110,3 +98,42 @@ Application state flows down from parent pages and top-level providers using sta
 | `/history`       | `HistoryPage`        | Logged workout history and completed session details |
 | `/progress`      | `ProgressPage`       | Visual charts and summary statistics                 |
 ---
+## Testing Strategy & Coverage Report
+
+The testing suite utilizes **React Testing Library** and **Vitest / Jest** to verify UI interactions, state updates, edge-case handling, and helper calculations across **87 passing tests in 10 test files**.
+
+### Coverage Summary (v8 Report)
+
+```text
+-------------------------------|---------|----------|---------|---------|
+File                           | % Stmts | % Branch | % Funcs | % Lines |
+-------------------------------|---------|----------|---------|---------|
+All files                      |   87.79 |    81.36 |   85.07 |   87.79 |
+ src                           |   92.72 |    78.94 |      80 |   92.72 |
+ src/components/Exercise       |     100 |      100 |     100 |     100 |
+ src/components/Media          |      50 |    84.61 |   66.66 |      50 |
+ src/components/UI             |   72.33 |       60 |   72.72 |   72.33 |
+ src/components/WorkoutLog     |     100 |    84.84 |   77.77 |     100 |
+ src/components/WorkoutPlanner |     100 |      100 |     100 |     100 |
+ src/components/common         |     100 |      100 |     100 |     100 |
+ src/pages                     |     100 |    88.46 |     100 |     100 |
+ src/utils                     |   79.62 |    58.33 |   66.66 |   79.62 |
+-------------------------------|---------|----------|---------|---------|
+````
+
+## Screenshots
+
+1. **Home Page**
+2. **Exercises Page with Filters**
+3. **Exercise Detail Page with Video**
+4. **Workout Planner Page**
+5. **Workout History Page**
+6. **Progress Tracking Page**
+7. **Mobile Responsive View**
+8. **Test Coverage Report**
+
+## Future Enhancements
+
+- **`localStorage` / Backend Persistence:** Save logs and custom plans permanently across browser sessions.
+- **Custom Exercise Creation:** Allow users to define custom exercises and muscle categories.
+- **Rest Timer:** Integrated countdown timer between sets.
